@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f9f9f9;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            max-width: 400px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .gif-container img {
+            width: 180px;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            margin-top: 20px;
+            min-height: 80px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            z-index: 10;
+        }
+
+        .btn-yes:hover {
+            background: linear-gradient(135deg, #45a049, #3d8b40);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #e53935, #c62828);
+            color: white;
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
+            z-index: 999;
+            touch-action: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div class="gif-container">
+            <img id="displayImg" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Cute Cat GIF">
+        </div>
+        <h1 id="questionText">kanhma9 elik ou knmout elik ntu homa einiya mhm kif jak hadchi awal mara nsaybo ou nti awal wahda tchofih hh ou 9adit siteweb mhm hadi ghir lbdya kathbini?</h1>
+        
+        <div class="btn-group">
+            <button class="btn-yes" id="yesBtn">Yes</button>
+            <button class="btn-no" id="noBtn">Really sure?</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionText = document.getElementById('questionText');
+        const displayImg = document.getElementById('displayImg');
+
+        const phrases = [
+            "واش متأكدة؟",
+            "واش بصح؟",
+            "فكري مزيان!",
+            "آخر فرصة!",
+            "مستحيل أويلي؟",
+            "غادي تندمي عليها!",
+            "زيديش خمي شوية!",
+            "واش واثقة 100%؟"
+        ];
+
+        let paddingVal = 12;
+        let fontSizeVal = 1.1;
+        let phraseIndex = 0;
+
+        // دالة تحريك الزر الأحمر
+        function moveButton(e) {
+            if (e) e.preventDefault();
+
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            const maxX = window.innerWidth - btnWidth - 30;
+            const maxY = window.innerHeight - btnHeight - 30;
+            
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+
+            noBtn.innerText = phrases[phraseIndex];
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+
+            paddingVal += 3;
+            fontSizeVal += 0.1;
+            yesBtn.style.padding = `${paddingVal}px ${paddingVal * 1.6}px`;
+            yesBtn.style.fontSize = `${fontSizeVal}rem`;
+        }
+
+        // الأحداث الخاصة بالحاسوب والتليفون
+        noBtn.addEventListener('mouseenter', moveButton);
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton, { passive: false });
+        noBtn.addEventListener('click', moveButton);
+
+        yesBtn.addEventListener('click', () => {
+            questionText.innerText = "kant 3arf atgouli YES! ❤️";
+            displayImg.src = "https://media.tenor.com/gU21wNAVUnMAAAAi/bear-kiss-bear-hug.gif";
+            noBtn.classList.add('hidden');
+            yesBtn.style.padding = "12px 24px";
+            yesBtn.style.fontSize = "1.1rem";
+        });
+    </script>
+</body>
+</html>
